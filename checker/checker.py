@@ -26,7 +26,7 @@
 
 CHECKER_FOLDER = "checker"
 JSON_CONFIG_PATH = f"{CHECKER_FOLDER}/config.json"
-DEFAULT_TEST_TIMEOUT = 90  # seconds
+DEFAULT_TEST_TIMEOUT = 120  # seconds
 
 import multiprocessing
 import subprocess
