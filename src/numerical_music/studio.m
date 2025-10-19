@@ -18,6 +18,9 @@ audiowrite("sig2.wav", sig2, fs2);
 plot_spectrogram(S, f, t, "Plain Sound");
 % Comment on the difference between this spectrogram and the "Plain Loop" one.
 % Why does it look like that?
+% Plain Loop" are multe frecvențe amestecate, iar "Plain Sound" are doar tonuri simple și separate, 
+% de aceea prima e colorată și plină, iar a doua are doar linii subțiri.
+
 
 sig2_highpass = high_pass(sig2, fs2, high_pass_cutoff);
 audiowrite("sig2_highpass.wav", sig2_highpass, fs2);
@@ -26,12 +29,19 @@ audiowrite("sig2_highpass.wav", sig2_highpass, fs2);
 plot_spectrogram(S, f, t, "High Pass Sound");
 % Comment on the difference between this spectrogram and "Plain Sound".
 
+% Spectrograma „High Pass Sound”  are frecvențele joase atenuate față de „Plain Sound”, 
+%deoarece a fost aplicat un filtru trece-sus care lasă doar frecvențele mai înalte.
+
 sig2_reverb = apply_reverb(sig2, impulse_response);
 audiowrite("sig2_reverb.wav", sig2_reverb, fs2);
 
 [S f t] = spectrogram(sig2_reverb, fs2, window_size);
 plot_spectrogram(S, f, t, "Reverb Sound");
 % Comment on the difference between this spectrogram and "Plain Sound".
+
+%Spectrograma „Reverb Sound” arată cum sunetele se prelungesc în timp, 
+%spre deosebire de „Plain Sound” , unde semnalele se opresc brusc – acest efect e cauzat de reverberație (ecou).
+
 
 [sig3 fs3] = audioread("tech.wav");
 sig3 = stereo_to_mono(sig3);
